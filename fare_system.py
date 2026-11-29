@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: (write your full names here)
+# Authors: (Matthew M. Mortiga)
 # Section: (9 - Lithium)
 
 from abc import ABC, abstractmethod
