@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: (write your full names here)
+# Authors: (Francis Josef M. Recinto)
 # Section: (9 - Lithium)
 
 from abc import ABC, abstractmethod
@@ -40,5 +40,29 @@ class Vehicle(ABC):
 # ===== Jeepney class (Developer A) =====
 
 # ===== Tricycle class (Developer B) =====
+class Tricycle(Vehicle):
+    """Tricycle subclass of Vehicle."""
+
+    def __init__(self, plate_number, capacity, barangay):
+        super().__init__(plate_number, capacity)
+        self.__barangay = barangay
+
+    def get_barangay(self):
+        return self.__barangay
+
+    def set_barangay(self, barangay):
+        self.__barangay = barangay
+
+    def compute_fare(self, distance_km):
+        base_fare = 20.00
+        additional_fare_per_km = 5.00
+        if distance_km <= 2:
+            return base_fare
+        else:
+            additional_distance = distance_km - 2
+            return base_fare + (additional_distance * additional_fare_per_km)
+
+    def describe(self):
+        return f"Tricycle {self.get_plate_number()} | Barangay: {self.get_barangay()} | Capacity: {self.get_capacity()}"
 
 # ===== Test code (Part 6 only) =====
