@@ -9,7 +9,8 @@ class Vehicle(ABC):
 
     def __init__(self, plate_number, capacity):
         self.__plate_number = plate_number
-        self.__capacity = capacity
+        self.__capacity = None
+        self.set_capacity(capacity)
 
     def get_plate_number(self):
         return self.__plate_number
@@ -22,7 +23,8 @@ class Vehicle(ABC):
     
     def set_capacity(self, capacity):
         if capacity > 0 and capacity % 1 == 0:
-                self.__capacity = capacity
+            self.__capacity = capacity
+
         else:
             print("Invalid capacity.")
             
@@ -97,3 +99,4 @@ print(f"Jeepney fare, 10 km: {jeep.compute_fare(10):.2f}")
 print(trike.describe())
 print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
 print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
+
